@@ -1,0 +1,38 @@
+name: Generac Cookie Refresher
+version: "0.4.0"
+slug: generac_cookie_refresher
+description: >-
+  Keeps the Generac MobileLink session cookie fresh for the ha-generac
+  integration using a persistent headless browser (silent SSO refresh, with a
+  noVNC fallback to log in / solve a captcha by hand the first time).
+url: https://github.com/arivelli/generac-cookie-refresher
+arch:
+  - amd64
+  - aarch64
+startup: services
+boot: auto
+init: false
+map:
+  - config:rw
+ingress: true
+ingress_port: 6080
+panel_icon: mdi:engine
+homeassistant_api: true
+ports:
+  6080/tcp: 6080
+ports_description:
+  6080/tcp: noVNC web UI (direct access, used to log in the first time)
+options:
+  refresh_interval_hours: 6
+  dashboard_url: "https://app.mobilelinkgen.com/"
+  cookie_file: "/config/.generac_cookie"
+  generac_email: ""
+  generac_password: ""
+schema:
+  refresh_interval_hours: int(1,168)
+  dashboard_url: str
+  cookie_file: str
+  # Optional: leave blank to log in by hand via noVNC. If blank, the addon also
+  # falls back to generac_username/generac_password in /config/secrets.yaml.
+  generac_email: "str?"
+  generac_password: "password?"
